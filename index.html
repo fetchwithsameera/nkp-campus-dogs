@@ -239,14 +239,29 @@ const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSZDAobEE
 let DOGS = [], activeFilter = 'all', prevTab = 'gallery', currentTab = 'dashboard';
 
 // ── PASSWORD ─────────────────────────────
+const LOGIN_KEY = 'nkp_login_v1';
+const LOGIN_DAYS = 60; // stays logged in for 60 days on this device
+function showApp() {
+  document.getElementById('lock').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  loadData();
+}
 function unlock() {
   if (document.getElementById('pw').value === PASSWORD) {
-    document.getElementById('lock').style.display = 'none';
-    document.getElementById('app').style.display = 'block';
-    loadData();
+    try { localStorage.setItem(LOGIN_KEY, String(Date.now() + LOGIN_DAYS*86400000)); } catch(e) {}
+    showApp();
   } else { document.getElementById('pwErr').style.display = 'block'; }
 }
+function logout() {
+  try { localStorage.removeItem(LOGIN_KEY); } catch(e) {}
+  location.reload();
+}
 document.getElementById('pw').addEventListener('keydown', e => { if(e.key==='Enter') unlock(); });
+// Auto-login if this device logged in before
+try {
+  const exp = parseInt(localStorage.getItem(LOGIN_KEY) || '0', 10);
+  if (exp > Date.now()) setTimeout(showApp, 0);
+} catch(e) {}
 
 // ── LOAD DATA FROM GOOGLE SHEET ──────────
 // Multiple fetch strategies tried in order — if one fails (proxy down,
