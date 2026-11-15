@@ -294,6 +294,7 @@ async function loadData() {
       retryCount = 0;
       setSyncStatus('ok', 'Live data loaded from Google Sheet ✓ — updates automatically when you edit the Sheet');
       renderAll();
+      restoreState();
       return;
     } catch (e) {
       continue; // try next strategy
@@ -310,6 +311,7 @@ async function loadData() {
     setSyncStatus('error', 'Could not reach Google Sheet after several attempts. Showing backup data — please refresh the page to try again.');
   }
   renderAll();
+  restoreState();
 }
 
 function setSyncStatus(state, msg) {
@@ -383,17 +385,40 @@ function photoHtml(d, size) {
   if (!d.photoLink) return '🐕';
   const fileId = getFileId(d.photoLink);
   if (!fileId) return '🐕';
-  // Google Drive /preview is the only URL format Google actually
-  // allows to be embedded on external websites — no CORS issues
   const previewUrl = `https://drive.google.com/file/d/${fileId}/preview`;
   const h = size === 'big' ? '240px' : '150px';
-  return `<iframe 
-    src="${previewUrl}"
-    style="width:100%;height:${h};border:none;pointer-events:none;"
-    allow="autoplay"
-    loading="lazy">
-  </iframe>`;
+  if (size === 'big') {
+    return `<iframe src="${previewUrl}" style="width:100%;height:${h};border:none;" allow="autoplay"></iframe>`;
+  }
+  // Gallery cards: photo is only loaded while the card is on screen
+  // (keeps the phone from running out of memory and crashing the page)
+  return `<div class="lz" data-src="${previewUrl}" data-h="${h}" style="width:100%;height:${h};display:flex;align-items:center;justify-content:center;font-size:2.5rem;">🐕</div>`;
 }
+
+// Load/unload photo viewers as cards scroll in and out of view
+const lzObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    const el = en.target;
+    if (en.isIntersecting) {
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = el.dataset.src;
+        f.style.cssText = `width:100%;height:${el.dataset.h};border:none;pointer-events:none;`;
+        f.setAttribute('allow','autoplay');
+        el.textContent = '';
+        el.appendChild(f);
+      }
+    } else {
+      const f = el.querySelector('iframe');
+      if (f) { f.src = 'about:blank'; f.remove(); el.textContent = '🐕'; }
+    }
+  });
+}, { rootMargin: '150px 0px' }) : null;
+function watchLazyPhotos(root) {
+  if (!lzObserver) { (root||document).querySelectorAll('.lz').forEach(el => { const f=document.createElement('iframe'); f.src=el.dataset.src; f.style.cssText=`width:100%;height:${el.dataset.h};border:none;pointer-events:none;`; el.textContent=''; el.appendChild(f); }); return; }
+  (root||document).querySelectorAll('.lz').forEach(el => lzObserver.observe(el));
+}
+new MutationObserver(() => watchLazyPhotos()).observe(document.body, {childList:true, subtree:true});
 
 function dogCard(d) {
   return `<div class="dog-card" onclick="openProfile('${d.id}')">
@@ -636,6 +661,36 @@ function goBack(){
   const map={dashboard:0,gallery:1,onCampus:2,offCampus:3,vacc:4};
   const t=prevTab==='profile'?'gallery':prevTab;
   showTab(t,document.querySelectorAll('.nav-btn')[map[t]??1]);
+}
+
+// ── REMEMBER WHERE YOU WERE (survives phone reloads) ──
+const STATE_KEY='nkp_state_v1';
+let _restored=false, _restoring=false, _openDog=null;
+function saveState(){
+  if(_restoring) return;
+  try{ localStorage.setItem(STATE_KEY, JSON.stringify({t:Date.now(), tab:(currentTab==='profile'?prevTab:currentTab), dog:(currentTab==='profile'?_openDog:null), filter:activeFilter, y:window.scrollY})); }catch(e){}
+}
+const _showTab=showTab; showTab=function(name,btn){ _showTab(name,btn); if(name!=='profile')_openDog=null; saveState(); };
+const _openProfile=openProfile; openProfile=function(id){ _openDog=id; _openProfile(id); saveState(); };
+const _setFilter=setFilter; setFilter=function(f,btn){ _setFilter(f,btn); saveState(); };
+let _st=null; window.addEventListener('scroll',()=>{ clearTimeout(_st); _st=setTimeout(saveState,250); },{passive:true});
+function restoreState(){
+  if(_restored) return; _restored=true;
+  try{
+    const st=JSON.parse(localStorage.getItem(STATE_KEY)||'null');
+    if(!st || Date.now()-st.t > 6*3600*1000) return;
+    _restoring=true;
+    const map={dashboard:0,gallery:1,onCampus:2,offCampus:3,vacc:4};
+    const navBtns=document.querySelectorAll('.nav-btn');
+    if(st.filter && st.filter!=='all'){
+      const fb=[...document.querySelectorAll('.f-btn')].find(b=>(b.getAttribute('onclick')||'').includes("'"+st.filter+"'"));
+      if(fb) _setFilter(st.filter,fb);
+    }
+    if(st.tab && map[st.tab]!==undefined) _showTab(st.tab,navBtns[map[st.tab]]);
+    if(st.dog && DOGS.find(x=>x.id===st.dog)){ _openDog=st.dog; _openProfile(st.dog); }
+    _restoring=false;
+    setTimeout(()=>window.scrollTo(0,st.y||0),150);
+  }catch(e){ _restoring=false; }
 }
 </script>
 </body>
