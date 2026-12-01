@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NKP Campus Dogs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--brand:#8B0000;--brand-lt:#b30000;--bg:#111;--surface:#1a1a1a;--card:#222;--border:rgba(255,255,255,0.08);--border-s:rgba(255,255,255,0.15);--text:#f0f0f0;--t2:#aaa;--t3:#555;--radius:8px;--radius-lg:12px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 50% -120px,rgba(139,0,0,.38),transparent 70%),var(--bg);background-attachment:fixed;color:var(--text);min-height:100vh}
 #lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 .lock-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px 32px;max-width:380px;width:100%;text-align:center}
 .lock-logo img{width:60px;height:60px;border-radius:10px;margin-bottom:16px}
@@ -22,15 +23,15 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 .lock-err{color:#ff6b6b;font-size:13px;margin-top:8px;display:none}
 .lock-hint{font-size:11px;color:var(--t3);margin-top:14px}
 #app{display:none}
-.hdr{background:var(--brand);position:sticky;top:0;z-index:100}
+.hdr{background:linear-gradient(120deg,#5c0000,#9b0a0a 60%,#7a0000);position:sticky;top:0;z-index:100;box-shadow:0 4px 18px rgba(0,0,0,.45)}
 .hdr-inner{display:flex;align-items:center;gap:12px;padding:12px 20px}
 .hdr-logo{width:40px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0}
 .hdr-title{font-size:17px;font-weight:700;letter-spacing:.5px;color:#fff}
 .hdr-sub{font-size:11px;color:rgba(255,255,255,.7);margin-top:1px}
-.nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;overflow-x:auto}
+.nav{background:rgba(26,26,26,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;padding:0 8px}
 .nav::-webkit-scrollbar{display:none}
 .nav-btn{padding:12px 16px;font-size:13px;font-weight:500;color:var(--t2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:color .15s}
-.nav-btn.active{color:#fff;border-bottom-color:var(--brand-lt)}
+.nav-btn.active{color:#fff;border-bottom-color:#ff5a5a;font-weight:700}
 .nav-btn:hover{color:var(--text)}
 .content{padding:20px 16px;max-width:1100px;margin:0 auto}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:20px}
@@ -40,7 +41,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 .alert-box{background:rgba(139,0,0,.15);border:1px solid rgba(180,0,0,.35);border-radius:var(--radius);padding:14px 16px;margin-bottom:20px}
 .alert-title{font-size:13px;font-weight:600;color:#ff9999;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .alert-item{font-size:13px;color:#ffaaaa;padding:3px 0;display:flex;align-items:center;gap:8px}
-.section-title{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin:28px 0 14px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section-title{font-size:13px;font-weight:700;color:var(--t2);margin:28px 0 14px;padding-top:20px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
 .section-title:first-child{margin-top:0;padding-top:0;border-top:none}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .dog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .1s}
@@ -65,13 +66,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;backgrou
 .t-campus-food{background:#1a3a6e;color:#7ab3f0}
 .search-bar{width:100%;padding:11px 16px;font-size:14px;background:var(--surface);border:1px solid var(--border-s);border-radius:var(--radius);color:var(--text);margin-bottom:12px;outline:none}
 .search-bar:focus{border-color:var(--brand-lt)}
-.filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.f-btn{font-size:12px;padding:6px 14px;border:1px solid var(--border-s);border-radius:20px;background:none;color:var(--t2);cursor:pointer}
-.f-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-.f-btn.f-male{border-color:#3a6ea8;color:#7ab3f0}
-.f-btn.f-male.active{background:#1a3a6e;color:#fff;border-color:#1a3a6e}
-.f-btn.f-female{border-color:#a84a7a;color:#f0a0d0}
-.f-btn.f-female.active{background:#8b1a5a;color:#fff;border-color:#8b1a5a}
+/* filter chips */
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.f-btn{--c:#ddd;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#1c1c1c);border:1px solid color-mix(in srgb,var(--c) 32%,transparent);transition:background .15s,color .15s,transform .1s}
+.f-btn i{font-size:15px}
+.f-btn:active{transform:scale(.96)}
+.f-btn.active{background:var(--c);color:#161616;border-color:var(--c);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 40%,transparent)}
 .tbl-wrap{overflow-x:auto}
 .tbl-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
 .export-btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border:none;border-radius:var(--radius);padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -112,6 +112,39 @@ tr:hover td{background:rgba(255,255,255,.03);cursor:pointer}
 .sync-dot.error{background:#ff6b6b}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 @media(max-width:500px){.info-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.stats-grid{grid-template-columns:repeat(3,1fr)}}
+
+.dog-card.deceased .dog-photo,.profile-hero-img.deceased{filter:brightness(.42) saturate(.45)}
+/* vaccination page groups */
+.vgroup{font-size:15px;font-weight:700;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.vgroup i{color:#4ade80}
+.off-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;margin:34px 0 12px;padding:14px 16px;font-family:inherit;font-size:15px;font-weight:700;color:var(--text);background:linear-gradient(160deg,#262626,#1b1b1b);border:1px solid var(--border-s);border-radius:14px;cursor:pointer}
+.off-toggle i{color:#fbbf24;margin-right:6px}
+.off-toggle > i{margin:0;color:var(--t2)}
+/* ── Dashboard look ── */
+.dash-hero{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.dash-hero-logo{width:52px;height:52px;border-radius:14px;object-fit:cover;box-shadow:0 6px 18px rgba(139,0,0,.5);flex-shrink:0}
+.dash-hero-ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#a30d0d,#5c0000);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 6px 18px rgba(139,0,0,.5);flex-shrink:0}
+.dash-hero h2{font-size:24px;font-weight:800;letter-spacing:-.3px}
+.dash-hero p{font-size:12.5px;color:var(--t2);margin-top:2px}
+.tiles{display:grid;gap:12px;margin-bottom:12px}
+.tiles-3{grid-template-columns:repeat(3,1fr)}
+.tiles-4{grid-template-columns:repeat(4,1fr);margin-bottom:8px}
+.tile{--c:#fff;position:relative;overflow:hidden;background:linear-gradient(160deg,#262626,#1b1b1b);border:1px solid var(--border);border-radius:16px;padding:14px 14px 16px}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.09}
+.tile-top{display:flex;align-items:center;gap:8px;margin-bottom:10px;position:relative;z-index:1}
+.tile-ico{width:28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);flex-shrink:0}
+.tile-lbl{font-size:12px;font-weight:600;color:var(--t2)}
+.tile-num{font-size:34px;font-weight:800;line-height:1;color:var(--c);position:relative;z-index:1}
+.bar{height:5px;border-radius:5px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden;position:relative;z-index:1}
+.bar span{display:block;height:100%;width:0;border-radius:5px;background:var(--c);transition:width .8s ease}
+.dash-sec{margin-top:26px;padding-top:0;border-top:none;font-size:15px;color:var(--text)}
+.dash-sec i{color:#ff6b6b}
+.sec-count{color:var(--t2);font-weight:600;font-size:13px}
+.dog-card{border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.dog-card:hover{box-shadow:0 8px 22px rgba(139,0,0,.3)}
+.dog-name-card{font-size:15px;font-weight:700}
+@media(max-width:560px){.tiles-4{grid-template-columns:repeat(2,1fr)}.tiles-3{gap:8px}.tiles-3 .tile{padding:12px 10px 14px}.tiles-3 .tile-lbl{font-size:11px}.tile-num{font-size:30px}.dash-hero h2{font-size:21px}}
 </style>
 </head>
 <body>
@@ -148,43 +181,42 @@ tr:hover td{background:rgba(255,255,255,.03);cursor:pointer}
   </div>
   <div class="content">
     <div id="tab-dashboard" class="tab active">
-      <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">
-        <div class="stat"><div class="stat-num" style="color:#c084fc" id="s-total">—</div><div class="stat-lbl">Total Dogs</div></div>
-        <div class="stat"><div class="stat-num" style="color:#60a5fa" id="s-male">—</div><div class="stat-lbl">Male</div></div>
-        <div class="stat"><div class="stat-num" style="color:#f472b6" id="s-female">—</div><div class="stat-lbl">Female</div></div>
-        <div class="stat"><div class="stat-num" style="color:#34d399" id="s-collar">—</div><div class="stat-lbl">Collared</div></div>
+      <div class="dash-hero">
+        <img class="dash-hero-logo" id="dashLogo" alt="Nirlon">
+        <div>
+          <h2>On Campus</h2>
+          <p>Dogs currently living at Nirlon Knowledge Park</p>
+        </div>
       </div>
 
-      <div class="section-title"><i class="ti ti-home"></i> On Campus — Health Compliance (<span id="s-on-count">—</span> dogs)</div>
-      <div class="stats-grid">
-        <div class="stat"><div class="stat-num" style="color:#4ade80" id="s-on-vdone">—</div><div class="stat-lbl">Vaccinated</div></div>
-        <div class="stat"><div class="stat-num" style="color:#f87171" id="s-on-vdue">—</div><div class="stat-lbl">Vacc Due</div></div>
-        <div class="stat"><div class="stat-num" style="color:#4ade80" id="s-on-sdone">—</div><div class="stat-lbl">Sterilized</div></div>
-        <div class="stat"><div class="stat-num" style="color:#f87171" id="s-on-spend">—</div><div class="stat-lbl">Steril. Pending</div></div>
+      <div class="tiles tiles-3">
+        <div class="tile" style="--c:#c084fc"><div class="tile-top"><span class="tile-ico"><i class="ti ti-paw"></i></span><span class="tile-lbl">Total dogs</span></div><div class="tile-num" id="s-total">—</div></div>
+        <div class="tile" style="--c:#60a5fa"><div class="tile-top"><span class="tile-ico"><i class="ti ti-gender-male"></i></span><span class="tile-lbl">Male</span></div><div class="tile-num" id="s-male">—</div></div>
+        <div class="tile" style="--c:#f472b6"><div class="tile-top"><span class="tile-ico"><i class="ti ti-gender-female"></i></span><span class="tile-lbl">Female</span></div><div class="tile-num" id="s-female">—</div></div>
       </div>
 
-      <div class="section-title"><i class="ti ti-door-exit"></i> Out of Campus / Missing (<span id="s-off-count">—</span> dogs)</div>
-      <div class="stats-grid">
-        <div class="stat"><div class="stat-num" style="color:#4ade80" id="s-off-vdone">—</div><div class="stat-lbl">Vaccinated</div></div>
-        <div class="stat"><div class="stat-num" style="color:#f87171" id="s-off-vdue">—</div><div class="stat-lbl">Vacc Due</div></div>
-        <div class="stat"><div class="stat-num" style="color:#4ade80" id="s-off-sdone">—</div><div class="stat-lbl">Sterilized</div></div>
-        <div class="stat"><div class="stat-num" style="color:#f87171" id="s-off-spend">—</div><div class="stat-lbl">Steril. Pending</div></div>
+      <div class="tiles tiles-4">
+        <div class="tile" style="--c:#4ade80"><div class="tile-top"><span class="tile-ico"><i class="ti ti-vaccine"></i></span><span class="tile-lbl">Vaccinated</span></div><div class="tile-num" id="s-on-vdone">—</div><div class="bar"><span id="b-vdone"></span></div></div>
+        <div class="tile" style="--c:#f87171"><div class="tile-top"><span class="tile-ico"><i class="ti ti-alert-circle"></i></span><span class="tile-lbl">Vacc due</span></div><div class="tile-num" id="s-on-vdue">—</div><div class="bar"><span id="b-vdue"></span></div></div>
+        <div class="tile" style="--c:#4ade80"><div class="tile-top"><span class="tile-ico"><i class="ti ti-circle-check"></i></span><span class="tile-lbl">Sterilized</span></div><div class="tile-num" id="s-on-sdone">—</div><div class="bar"><span id="b-sdone"></span></div></div>
+        <div class="tile" style="--c:#f87171"><div class="tile-top"><span class="tile-ico"><i class="ti ti-hourglass"></i></span><span class="tile-lbl">Steril. pending</span></div><div class="tile-num" id="s-on-spend">—</div><div class="bar"><span id="b-spend"></span></div></div>
       </div>
 
-      <div class="section-title"><i class="ti ti-vaccine"></i> On Campus — Pending Vaccination</div>
-      <div id="alertBox"></div>
+      <div class="section-title dash-sec"><i class="ti ti-heart-plus"></i> Vaccination &amp; sterilization pending <span class="sec-count" id="pendCount"></span></div>
       <div class="gallery" id="dashGallery"></div>
     </div>
     <div id="tab-gallery" class="tab">
       <input class="search-bar" type="text" id="gallerySearch" placeholder="Search by name, territory, temperament..." oninput="renderGallery()">
       <div class="filter-row">
-        <button class="f-btn active" onclick="setFilter('all',this)">All</button>
-        <button class="f-btn" onclick="setFilter('Friendly',this)">Friendly</button>
-        <button class="f-btn" onclick="setFilter('Aggressive',this)">Aggressive</button>
-        <button class="f-btn" onclick="setFilter('Shy',this)">Shy</button>
-        <button class="f-btn f-male" onclick="setFilter('Male',this)">Male</button>
-        <button class="f-btn f-female" onclick="setFilter('Female',this)">Female</button>
-        <button class="f-btn" onclick="setFilter('due',this)">Vacc Due</button>
+        <button class="f-btn active" style="--c:#4ade80" onclick="setFilter('onCampus',this)"><i class="ti ti-home"></i> On Campus</button>
+        <button class="f-btn" style="--c:#fbbf24" onclick="setFilter('offCampus',this)"><i class="ti ti-door-exit"></i> Off Campus</button>
+        <button class="f-btn f-male" style="--c:#60a5fa" onclick="setFilter('Male',this)"><i class="ti ti-gender-male"></i> Male</button>
+        <button class="f-btn f-female" style="--c:#f472b6" onclick="setFilter('Female',this)"><i class="ti ti-gender-female"></i> Female</button>
+        <button class="f-btn" style="--c:#86efac" onclick="setFilter('Friendly',this)"><i class="ti ti-mood-smile"></i> Friendly</button>
+        <button class="f-btn" style="--c:#fb923c" onclick="setFilter('Aggressive',this)"><i class="ti ti-flame"></i> Aggressive</button>
+        <button class="f-btn" style="--c:#fcd34d" onclick="setFilter('Shy',this)"><i class="ti ti-mood-neutral"></i> Shy</button>
+        <button class="f-btn" style="--c:#f87171" onclick="setFilter('due',this)"><i class="ti ti-vaccine"></i> Vacc Due</button>
+        <button class="f-btn" style="--c:#e5e5e5" onclick="setFilter('all',this)"><i class="ti ti-layout-grid"></i> All dogs</button>
       </div>
       <div class="gallery" id="mainGallery"></div>
     </div>
@@ -210,13 +242,25 @@ tr:hover td{background:rgba(255,255,255,.03);cursor:pointer}
     </div>
     <div id="tab-vacc" class="tab">
       <div class="tbl-header">
-        <div class="section-title" style="margin-bottom:0">Vaccination Schedule (<span id="vaccCount">—</span>)</div>
+        <div class="section-title" style="margin-bottom:0">Vaccination Schedule</div>
         <button class="export-btn" onclick="exportToExcel('vacc')"><i class="ti ti-file-spreadsheet"></i> Export as Excel</button>
       </div>
+      <div class="vgroup"><i class="ti ti-home"></i> On-campus dogs <span class="sec-count">(<span id="vaccOnCount">—</span>)</span></div>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Dog ID</th><th>Name</th><th>Sex</th><th>Territory</th><th>Vacc Status</th><th>Next Due Date</th><th>Sterilization</th></tr></thead>
         <tbody id="vaccTable"></tbody>
       </table></div>
+
+      <button class="off-toggle" id="offToggle" onclick="toggleOffVacc()">
+        <span><i class="ti ti-door-exit"></i> Off-campus dogs <span class="sec-count">(<span id="vaccOffCount">—</span>)</span></span>
+        <i class="ti ti-chevron-down" id="offChev"></i>
+      </button>
+      <div id="vaccOffWrap" style="display:none">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Dog ID</th><th>Name</th><th>Sex</th><th>Territory</th><th>Vacc Status</th><th>Next Due Date</th><th>Sterilization</th><th>Status</th></tr></thead>
+          <tbody id="vaccOffTable"></tbody>
+        </table></div>
+      </div>
     </div>
     <div id="tab-profile" class="tab">
       <button class="back-btn" onclick="goBack()"><i class="ti ti-arrow-left"></i> Back</button>
@@ -236,7 +280,7 @@ const PASSWORD = 'Nirlondogs2026';
 const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSZDAobEEf1y6P40HrJC9PLz0n6mnmaA_06FlI4a3WAn5U4QazzC49nL2nnQIf8IeySsqd1sdLb9IWe/pub?gid=259802410&single=true&output=csv';
 // ════════════════════════════════════════════════════
 
-let DOGS = [], activeFilter = 'all', prevTab = 'gallery', currentTab = 'dashboard';
+let DOGS = [], activeFilter = 'onCampus', prevTab = 'gallery', currentTab = 'dashboard';
 
 // ── PASSWORD ─────────────────────────────
 const LOGIN_KEY = 'nkp_login_v1';
@@ -420,8 +464,10 @@ function watchLazyPhotos(root) {
 }
 new MutationObserver(() => watchLazyPhotos()).observe(document.body, {childList:true, subtree:true});
 
-function dogCard(d) {
-  return `<div class="dog-card" onclick="openProfile('${d.id}')">
+function dogCard(d) { return cardHtml(d, false); }
+function dashCard(d) { return cardHtml(d, true); }
+function cardHtml(d, dash) {
+  return `<div class="dog-card${isDeceased(d)?' deceased':''}" onclick="openProfile('${d.id}')">
     <div class="dog-photo">${photoHtml(d)}</div>
     <div class="dog-info-card">
       <div class="dog-name-card">${nameHtml(d)}</div>
@@ -430,6 +476,8 @@ function dogCard(d) {
         <span class="tag ${d.sex==='Female'?'t-female':'t-male'}">${d.sex}</span>
         ${d.temperament?`<span class="tag ${tClass(d.temperament)}">${d.temperament}</span>`:''}
         ${d.vacc==='Due'?'<span class="tag t-due">Vacc Due</span>':''}
+        ${isOffCampus(d)?`<span class="tag ${campusClass(d.campusStatus)}">${d.campusStatus}</span>`:''}
+        ${dash && d.steril==='Pending'?'<span class="tag t-pending">Steril. Pending</span>':''}
       </div>
     </div>
   </div>`;
@@ -437,19 +485,25 @@ function dogCard(d) {
 
 // ── RENDER ALL ────────────────────────────
 function isOffCampus(d) {
-  const s = (d.campusStatus||'').trim();
-  return s === 'Missing' || s === 'Deceased' || s === 'Off campus';
+  // Anything in the sheet's "Campus Status" column that means the dog is no longer on campus
+  const s = (d.campusStatus||'').trim().toLowerCase();
+  return /missing|deceased|dead|passed|off[\s-]*campus|out[\s-]*of[\s-]*campus|adopted|rehomed|relocated|shifted/.test(s);
 }
 
 function campusClass(status) {
-  const s = (status||'').trim();
-  if (s === 'Deceased') return 't-campus-deceased';
-  if (s === 'Missing') return 't-campus-missing';
-  if (s === 'Off campus') return 't-campus-offcampus';
-  if (s === 'In and out') return 't-campus-inout';
-  if (s === 'Only comes for food') return 't-campus-food';
+  const s = (status||'').trim().toLowerCase();
+  if (/deceased|dead|passed/.test(s)) return 't-campus-deceased';
+  if (/missing/.test(s)) return 't-campus-missing';
+  if (/off[\s-]*campus|out[\s-]*of[\s-]*campus|adopted|rehomed|relocated|shifted/.test(s)) return 't-campus-offcampus';
+  if (s === 'in and out') return 't-campus-inout';
+  if (s === 'only comes for food') return 't-campus-food';
   return 't-campus'; // Always on campus — green
 }
+
+function isDeceased(d) { return /deceased|dead|passed/.test((d.campusStatus||'').toLowerCase()); }
+const NO_STATUS = '<span style="color:var(--t3)">—</span>';
+function vTag(d) { return isDeceased(d) ? NO_STATUS : `<span class="tag ${vClass(d.vacc)}">${d.vacc}</span>`; }
+function sTag(d) { return isDeceased(d) ? NO_STATUS : `<span class="tag ${d.steril==='Done'?'t-sterilized':'t-pending'}">${d.steril}</span>`; }
 
 function healthStats(list) {
   let vdone=0,vdue=0,sdone=0,spend=0;
@@ -463,48 +517,32 @@ function healthStats(list) {
 }
 
 function renderAll() {
-  // Overall stats (top row)
-  const s = {total:DOGS.length,male:0,female:0,collar:0};
-  DOGS.forEach(d=>{
-    if(d.sex==='Male') s.male++; if(d.sex==='Female') s.female++;
-    if(d.collar==='Yes') s.collar++;
-  });
-  Object.keys(s).forEach(k=>{ const el=document.getElementById('s-'+k); if(el) el.textContent=s[k]; });
-
-  // Split: on-campus vs out-of-campus/missing
-  const onCampusDogs  = DOGS.filter(d => !isOffCampus(d));
-  const offCampusDogs = DOGS.filter(d => isOffCampus(d));
-
-  document.getElementById('s-on-count').textContent  = onCampusDogs.length;
-  document.getElementById('s-off-count').textContent = offCampusDogs.length;
+  // Deceased dogs: clear all vaccination / sterilization info so they never count or show as pending
+  DOGS.forEach(d => { if (isDeceased(d)) { d.vacc=''; d.steril=''; d.nextDue=''; d.sterilDate=''; } });
+  // Dashboard shows ON-CAMPUS dogs only
+  const onCampusDogs = DOGS.filter(d => !isOffCampus(d));
+  const n = onCampusDogs.length;
+  const set = (id,v) => { const el=document.getElementById(id); if(el) el.textContent=v; };
+  set('s-total', n);
+  set('s-male',   onCampusDogs.filter(d=>d.sex==='Male').length);
+  set('s-female', onCampusDogs.filter(d=>d.sex==='Female').length);
 
   const on = healthStats(onCampusDogs);
-  document.getElementById('s-on-vdone').textContent = on.vdone;
-  document.getElementById('s-on-vdue').textContent  = on.vdue;
-  document.getElementById('s-on-sdone').textContent = on.sdone;
-  document.getElementById('s-on-spend').textContent = on.spend;
+  set('s-on-vdone', on.vdone); set('s-on-vdue', on.vdue);
+  set('s-on-sdone', on.sdone); set('s-on-spend', on.spend);
+  const pct = v => (n ? Math.round(v*100/n) : 0) + '%';
+  [['b-vdone',on.vdone],['b-vdue',on.vdue],['b-sdone',on.sdone],['b-spend',on.spend]].forEach(([id,v])=>{
+    const el=document.getElementById(id); if(el) el.style.width = pct(v);
+  });
 
-  const off = healthStats(offCampusDogs);
-  document.getElementById('s-off-vdone').textContent = off.vdone;
-  document.getElementById('s-off-vdue').textContent  = off.vdue;
-  document.getElementById('s-off-sdone').textContent = off.sdone;
-  document.getElementById('s-off-spend').textContent = off.spend;
-
-  // Alerts — only on-campus overdue is shown, since those are the actionable ones
-  const onDue  = onCampusDogs.filter(d=>d.vacc==='Due');
-  let alertHtml = '';
-  if (onDue.length) {
-    alertHtml = `<div class="alert-box">
-      <div class="alert-title"><i class="ti ti-alert-triangle"></i> ${onDue.length} dog${onDue.length>1?'s':''} need action now</div>
-      ${onDue.map(d=>`<div class="alert-item"><i class="ti ti-circle-filled" style="font-size:7px"></i> <strong>${dn(d)}</strong> (${d.id}) · ${d.territory}</div>`).join('')}
-    </div>`;
-  }
-  document.getElementById('alertBox').innerHTML = alertHtml;
-
-  // Dashboard gallery — on-campus dogs pending vaccination, shown as clickable photo cards
-  document.getElementById('dashGallery').innerHTML = onDue.length
-    ? onDue.map(dogCard).join('')
-    : '<p style="color:var(--t3);padding:8px 0;font-size:13px">No on-campus dogs are currently due for vaccination.</p>';
+  // Dogs on campus that still need a vaccination and/or sterilization
+  const pending = onCampusDogs
+    .filter(d => d.vacc==='Due' || d.steril==='Pending')
+    .sort((x,y) => ((y.vacc==='Due')+(y.steril==='Pending')) - ((x.vacc==='Due')+(x.steril==='Pending')));
+  set('pendCount', pending.length ? '· ' + pending.length + ' dog' + (pending.length>1?'s':'') : '');
+  document.getElementById('dashGallery').innerHTML = pending.length
+    ? pending.map(dashCard).join('')
+    : '<p style="color:var(--t3);padding:8px 0;font-size:13px">All on-campus dogs are up to date.</p>';
 
   renderGallery();
   renderTable();
@@ -513,16 +551,19 @@ function renderAll() {
 
 function renderGallery() {
   const q = (document.getElementById('gallerySearch')||{value:''}).value.toLowerCase();
-  let list = DOGS;
+  // Default view = dogs currently on campus. Off-campus dogs only appear under "Off Campus" or "All dogs".
+  let list;
+  if (activeFilter==='offCampus') list = DOGS.filter(d=>isOffCampus(d));
+  else if (activeFilter==='all') list = DOGS;
+  else list = DOGS.filter(d=>!isOffCampus(d));
   if (activeFilter==='due') list=list.filter(d=>d.vacc==='Due');
   else if (activeFilter==='Male'||activeFilter==='Female') list=list.filter(d=>d.sex===activeFilter);
-  else if (activeFilter!=='all') list=list.filter(d=>d.temperament&&d.temperament.toLowerCase().includes(activeFilter.toLowerCase()));
+  else if (!['onCampus','offCampus','all'].includes(activeFilter)) list=list.filter(d=>d.temperament&&d.temperament.toLowerCase().includes(activeFilter.toLowerCase()));
   if (q) list=list.filter(d=>(d.name+d.id+d.territory+d.temperament).toLowerCase().includes(q));
   document.getElementById('mainGallery').innerHTML = list.length
     ? list.map(dogCard).join('')
     : '<p style="color:var(--t3);padding:20px">No dogs match.</p>';
 }
-
 function setFilter(f,btn) {
   activeFilter=f;
   document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
@@ -538,8 +579,8 @@ function rowHtml(d, includeStatus) {
       <td>${d.temperament?`<span class="tag ${tClass(d.temperament)}">${d.temperament}</span>`:'-'}</td>
       <td style="font-size:12px;color:var(--t2)">${d.territory}</td>
       <td style="color:var(--t2)">${d.pack}</td>
-      <td><span class="tag ${vClass(d.vacc)}">${d.vacc}</span></td>
-      <td><span class="tag ${d.steril==='Done'?'t-sterilized':'t-pending'}">${d.steril}</span></td>
+      <td>${vTag(d)}</td>
+      <td>${sTag(d)}</td>
       ${includeStatus ? `<td><span class="tag ${campusClass(d.campusStatus)}">${d.campusStatus||'-'}</span></td>` : ''}
     </tr>`;
 }
@@ -559,11 +600,19 @@ function exportToExcel(which) {
   let list, headers, rows, sheetName, filename;
 
   if (which === 'vacc') {
-    list = DOGS;
-    headers = ['Dog ID','Name','Sex','Territory','Vacc Status','Next Due Date','Sterilization'];
-    rows = list.map(d => [d.id, d.name||'Unnamed', d.sex, d.territory||'', d.vacc||'', d.nextDue||'', d.steril||'']);
-    sheetName = 'Vaccination Schedule';
-    filename = 'NKP_Vaccination_Schedule.xlsx';
+    const on  = DOGS.filter(d => !isOffCampus(d));
+    const off = DOGS.filter(d => isOffCampus(d));
+    const h = ['Dog ID','Name','Sex','Territory','Vacc Status','Next Due Date','Sterilization'];
+    const line = d => [d.id, d.name||'Unnamed', d.sex, d.territory||'', d.vacc||'', d.nextDue||'', d.steril||''];
+    const aoa = [['ON-CAMPUS DOGS ('+on.length+')'], h, ...on.map(line),
+                 [], [],
+                 ['OFF-CAMPUS DOGS ('+off.length+')'], [...h,'Campus Status'], ...off.map(d=>[...line(d), d.campusStatus||''])];
+    const ws0 = XLSX.utils.aoa_to_sheet(aoa);
+    ws0['!cols'] = [...h,'Campus Status'].map(() => ({ wch: 20 }));
+    const wb0 = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb0, ws0, 'Vaccination Schedule');
+    XLSX.writeFile(wb0, 'NKP_Vaccination_Schedule.xlsx');
+    return;
   } else {
     list = which === 'on' ? DOGS.filter(d => !isOffCampus(d)) : DOGS.filter(d => isOffCampus(d));
     headers = ['Dog ID','Name','Sex','Temperament','Territory','Pack','Vaccination','Next Due Date','Sterilization'];
@@ -585,27 +634,39 @@ function exportToExcel(which) {
   XLSX.writeFile(wb, filename);
 }
 
-function renderVacc() {
+function vaccRow(d, showStatus) {
   const today = new Date();
-  document.getElementById('vaccCount').textContent = DOGS.length;
-  document.getElementById('vaccTable').innerHTML = DOGS.map(d=>{
-    let dh='';
-    if(d.vacc==='Due'){dh='<span class="days-red"> Overdue</span>';}
-    else if(d.nextDue){
-      const p=d.nextDue.split('.');
-      if(p.length===3){const due=new Date(`${p[2]}-${p[1]}-${p[0]}`);const diff=Math.round((due-today)/86400000);
-        dh=diff<=30?`<span class="days-red"> (${diff}d)</span>`:diff<=60?`<span class="days-amber"> (${diff}d)</span>`:`<span class="days-green"> (${diff}d)</span>`;}
-    }
-    return `<tr onclick="openProfile('${d.id}')">
-      <td style="color:var(--t3);font-size:11px;font-weight:500">${d.id}</td>
-      <td style="font-weight:500">${nameHtml(d)}</td>
-      <td><span class="tag ${d.sex==='Female'?'t-female':'t-male'}">${d.sex}</span></td>
-      <td style="font-size:12px;color:var(--t2)">${d.territory}</td>
-      <td><span class="tag ${vClass(d.vacc)}">${d.vacc}</span></td>
-      <td style="color:var(--t2)">${d.nextDue||'—'}${dh}</td>
-      <td><span class="tag ${d.steril==='Done'?'t-sterilized':'t-pending'}">${d.steril}</span></td>
-    </tr>`;
-  }).join('');
+  let dh='';
+  if(d.vacc==='Due'){dh='<span class="days-red"> Overdue</span>';}
+  else if(d.nextDue){
+    const p=d.nextDue.split('.');
+    if(p.length===3){const due=new Date(`${p[2]}-${p[1]}-${p[0]}`);const diff=Math.round((due-today)/86400000);
+      dh=diff<=30?`<span class="days-red"> (${diff}d)</span>`:diff<=60?`<span class="days-amber"> (${diff}d)</span>`:`<span class="days-green"> (${diff}d)</span>`;}
+  }
+  return `<tr onclick="openProfile('${d.id}')">
+    <td style="color:var(--t3);font-size:11px;font-weight:500">${d.id}</td>
+    <td style="font-weight:500">${nameHtml(d)}</td>
+    <td><span class="tag ${d.sex==='Female'?'t-female':'t-male'}">${d.sex}</span></td>
+    <td style="font-size:12px;color:var(--t2)">${d.territory}</td>
+    <td>${vTag(d)}</td>
+    <td style="color:var(--t2)">${d.nextDue||'—'}${dh}</td>
+    <td>${sTag(d)}</td>
+    ${showStatus?`<td><span class="tag ${campusClass(d.campusStatus)}">${d.campusStatus||'—'}</span></td>`:''}
+  </tr>`;
+}
+function renderVacc() {
+  const on  = DOGS.filter(d=>!isOffCampus(d));
+  const off = DOGS.filter(d=>isOffCampus(d));
+  document.getElementById('vaccOnCount').textContent  = on.length;
+  document.getElementById('vaccOffCount').textContent = off.length;
+  document.getElementById('vaccTable').innerHTML    = on.map(d=>vaccRow(d,false)).join('');
+  document.getElementById('vaccOffTable').innerHTML = off.length ? off.map(d=>vaccRow(d,true)).join('')
+    : '<tr><td colspan="8" style="color:var(--t3);cursor:default">No off-campus dogs right now.</td></tr>';
+}
+function toggleOffVacc() {
+  const w=document.getElementById('vaccOffWrap'), open=w.style.display==='none';
+  w.style.display = open ? 'block' : 'none';
+  document.getElementById('offChev').className = 'ti ' + (open ? 'ti-chevron-up' : 'ti-chevron-down');
 }
 
 // ── TABS ─────────────────────────────────
@@ -623,19 +684,19 @@ function openProfile(id){
   prevTab=currentTab;
   const d=DOGS.find(x=>x.id===id); if(!d)return;
   document.getElementById('profileContent').innerHTML=`
-    <div class="profile-hero-img">${photoHtml(d,'big')}</div>
+    <div class="profile-hero-img${isDeceased(d)?' deceased':''}">${photoHtml(d,'big')}</div>
     <div class="profile-name">${d.name||'<span style="color:var(--t3);font-style:italic">Unnamed Dog</span>'}</div>
     <div class="profile-id">${d.id}</div>
     <div class="profile-tags">
       <span class="tag ${d.sex==='Female'?'t-female':'t-male'}">${d.sex}</span>
       ${d.temperament?`<span class="tag ${tClass(d.temperament)}">${d.temperament}</span>`:''}
-      <span class="tag ${vClass(d.vacc)}">Vacc: ${d.vacc}</span>
-      <span class="tag ${d.steril==='Done'?'t-sterilized':'t-pending'}">Steril: ${d.steril}</span>
+      ${isDeceased(d)?'':`<span class="tag ${vClass(d.vacc)}">Vacc: ${d.vacc}</span>
+      <span class="tag ${d.steril==='Done'?'t-sterilized':'t-pending'}">Steril: ${d.steril}</span>`}
       ${d.campusStatus?`<span class="tag ${campusClass(d.campusStatus)}">${d.campusStatus}</span>`:''}
     </div>
     <div class="info-grid">
       <div class="info-item"><div class="info-lbl">Territory</div><div class="info-val">${d.territory||'—'}</div></div>
-      <div class="info-item"><div class="info-lbl">Next vaccination</div><div class="info-val" style="${d.vacc==='Due'?'color:#ff6b6b':''}">${d.nextDue||'Overdue'}</div></div>
+      <div class="info-item"><div class="info-lbl">Next vaccination</div><div class="info-val" style="${d.vacc==='Due'?'color:#ff6b6b':''}">${isDeceased(d)?'—':(d.nextDue||'Overdue')}</div></div>
       <div class="info-item"><div class="info-lbl">Part of pack</div><div class="info-val">${d.pack||'—'}</div></div>
       <div class="info-item"><div class="info-lbl">Sterilization date</div><div class="info-val">${d.sterilDate||'—'}</div></div>
       <div class="info-item"><div class="info-lbl">Collar</div><div class="info-val">${d.collarDetail||d.collar||'None'}</div></div>
@@ -663,6 +724,8 @@ function goBack(){
   showTab(t,document.querySelectorAll('.nav-btn')[map[t]??1]);
 }
 
+document.getElementById('dashLogo').src = document.querySelector('.hdr-logo').src;
+
 // ── REMEMBER WHERE YOU WERE (survives phone reloads) ──
 const STATE_KEY='nkp_state_v1';
 let _restored=false, _restoring=false, _openDog=null;
@@ -682,7 +745,7 @@ function restoreState(){
     _restoring=true;
     const map={dashboard:0,gallery:1,onCampus:2,offCampus:3,vacc:4};
     const navBtns=document.querySelectorAll('.nav-btn');
-    if(st.filter && st.filter!=='all'){
+    if(st.filter && st.filter!==activeFilter){
       const fb=[...document.querySelectorAll('.f-btn')].find(b=>(b.getAttribute('onclick')||'').includes("'"+st.filter+"'"));
       if(fb) _setFilter(st.filter,fb);
     }
